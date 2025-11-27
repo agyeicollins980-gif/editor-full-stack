@@ -1,0 +1,19 @@
+version: '3.8'
+services:
+  web:
+    build: .
+    command: npm run dev
+    ports:
+      - '3000:3000'
+    volumes:
+      - ./:/app
+    environment:
+      - ML_URL=http://ml_service:8000/run-transfer
+  ml_service:
+    build:
+      context: ./ml_service
+    command: uvicorn app:app --host 0.0.0.0 --port 8000
+    ports:
+      - '8000:8000'
+    volumes:
+      - ./ml_service:/app
